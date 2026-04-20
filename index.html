@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =============================================
+       GOOGLE ANALYTICS 4 (GA4) — Replace G-XXXXXXXXXX
+       ============================================= -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+
+    // Track custom events
+    function trackEvent(action, category, label) {
+      gtag('event', action, { event_category: category, event_label: label });
+    }
+  </script>
+
+  <!-- =============================================
+       GOOGLE ADSENSE — Replace ca-pub-XXXXXXXXXXXXXXXX
+       ============================================= -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  <!-- =============================================
+       SEO: ON-PAGE META TAGS
+       ============================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO Meta -->
+  <title>TechPulse Blog | SEO, Digital Marketing & Web Insights</title>
+  <meta name="description" content="TechPulse Blog covers SEO strategies, digital marketing tips, Google Ads, Analytics guides, and modern web development. Stay ahead of the curve.">
+  <meta name="keywords" content="SEO, digital marketing, Google Analytics, Google Ads, blogging, on-page SEO, off-page SEO, link building">
+  <meta name="author" content="TechPulse Team">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.techpulse-blog.com/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.techpulse-blog.com/">
+  <meta property="og:title" content="TechPulse Blog | SEO & Digital Marketing">
+  <meta property="og:description" content="Expert guides on SEO, Google Ads, Analytics, and digital marketing strategies.">
+  <meta property="og:image" content="https://www.techpulse-blog.com/og-image.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@TechPulseBlog">
+  <meta name="twitter:title" content="TechPulse Blog | SEO & Digital Marketing">
+  <meta name="twitter:description" content="Expert guides on SEO, Google Ads, Analytics, and digital marketing.">
+  <meta name="twitter:image" content="https://www.techpulse-blog.com/twitter-image.jpg">
+
+  <!-- Schema.org Structured Data (On-Page SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "TechPulse Blog",
+    "url": "https://www.techpulse-blog.com",
+    "description": "SEO, Digital Marketing & Web Insights",
+    "publisher": {
+      "@type": "Organization",
+      "name": "TechPulse",
+      "logo": { "@type": "ImageObject", "url": "https://www.techpulse-blog.com/logo.png" }
+    }
+  }
+  </script>
+
+  <!-- =============================================
+       GOOGLE ADS REMARKETING TAG
+       ============================================= -->
+  <script>
+    gtag('config', 'AW-XXXXXXXXXX'); // Replace with your Google Ads Conversion ID
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============ DESIGN TOKENS ============ */
+    :root {
+      --bg: #0b0f1a;
+      --surface: #111827;
+      --surface2: #1a2235;
+      --border: #1e2d45;
+      --accent: #f4a261;
+      --accent2: #e76f51;
+      --green: #52b788;
+      --blue: #74b9ff;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --heading-font: 'Fraunces', Georgia, serif;
+      --body-font: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent2); }
+
+    img { max-width: 100%; border-radius: 8px; }
+
+    /* ============ LAYOUT ============ */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 320px; gap: 48px; }
+    @media(max-width:900px){ .grid-2 { grid-template-columns: 1fr; } }
+
+    /* ============ HEADER ============ */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px; max-width: 1140px; margin: 0 auto;
+    }
+    .logo {
+      font-family: var(--heading-font);
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -1px;
+    }
+    .logo span { color: var(--text); font-style: italic; }
+
+    nav { display: flex; gap: 24px; align-items: center; }
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: .9rem;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    nav a:hover, nav a.active { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--bg) !important;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--accent2); color: #fff !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+
+    @media(max-width:768px){
+      nav { display: none; }
+      .hamburger { display: flex; }
+      nav.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 65px; left: 0; right: 0;
+        background: var(--surface); padding: 24px; gap: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      padding: 80px 0 60px;
+      background: linear-gradient(135deg, #0b0f1a 0%, #111827 60%, #0f1c2e 100%);
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(244,162,97,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 700px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(244,162,97,.15);
+      color: var(--accent);
+      border: 1px solid rgba(244,162,97,.3);
+      padding: 4px 14px; border-radius: 20px;
+      font-size: .8rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -2px;
+    }
+    .hero h1 em { color: var(--accent); font-style: italic; }
+    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 540px; margin-bottom: 32px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 26px; border-radius: 8px; font-weight: 600;
+      font-size: .95rem; cursor: pointer; border: none; transition: all .2s;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent2); color: #fff; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ============ ADSENSE BANNER ============ */
+    .ad-banner {
+      background: var(--surface2);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .ad-label {
+      font-size: .7rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .ad-banner ins {
+      display: block;
+      min-height: 90px;
+    }
+    .ad-placeholder {
+      background: linear-gradient(90deg, var(--surface) 0%, var(--surface2) 50%, var(--surface) 100%);
+      border-radius: 6px; min-height: 90px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .85rem;
+      border: 1px solid var(--border);
+    }
+
+    /* ============ MAIN CONTENT ============ */
+    main { padding: 60px 0; }
+
+    /* ============ SECTION TITLES ============ */
+    .section-title {
+      font-family: var(--heading-font);
+      font-size: 2rem; font-weight: 700;
+      margin-bottom: 32px;
+      letter-spacing: -1px;
+    }
+    .section-title span { color: var(--accent); }
+
+    /* ============ BLOG POSTS ============ */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px; margin-bottom: 48px;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      cursor: pointer;
+    }
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.4);
+      border-color: var(--accent);
+    }
+    .post-thumb {
+      height: 180px;
+      background: linear-gradient(135deg, var(--surface2), #0f1c2e);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative; overflow: hidden;
+    }
+    .post-thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.5));
+    }
+    .post-category {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--accent); color: var(--bg);
+      font-size: .7rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 4px;
+      text-transform: uppercase; z-index: 1;
+    }
+    .post-body { padding: 20px; }
+    .post-meta {
+      display: flex; gap: 12px; align-items: center;
+      font-size: .78rem; color: var(--muted); margin-bottom: 10px;
+    }
+    .post-meta .dot { opacity: .4; }
+    .post-card h2 {
+      font-family: var(--heading-font);
+      font-size: 1.15rem; font-weight: 700;
+      line-height: 1.3; margin-bottom: 10px;
+      color: var(--text);
+    }
+    .post-card p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .post-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      font-size: .8rem;
+    }
+    .read-more {
+      color: var(--accent); font-weight: 600;
+      display: flex; align-items: center; gap: 4px;
+      transition: gap .2s;
+    }
+    .read-more:hover { gap: 8px; color: var(--accent2); }
+    .tag-pill {
+      background: rgba(244,162,97,.1);
+      color: var(--accent);
+      border: 1px solid rgba(244,162,97,.2);
+      padding: 2px 10px; border-radius: 20px;
+      font-size: .72rem; font-weight: 500;
+    }
+
+    /* ============ FEATURED POST ============ */
+    .featured-post {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 48px;
+      transition: box-shadow .25s;
+    }
+    .featured-post:hover { box-shadow: 0 16px 60px rgba(0,0,0,.5); }
+    @media(max-width:700px){ .featured-post { grid-template-columns: 1fr; } }
+    .featured-thumb {
+      background: linear-gradient(135deg, #0f1c2e, #1a2d45);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; min-height: 280px;
+    }
+    .featured-content { padding: 36px; }
+    .featured-tag {
+      display: inline-block;
+      background: rgba(82,183,136,.15);
+      color: var(--green);
+      border: 1px solid rgba(82,183,136,.3);
+      padding: 3px 12px; border-radius: 4px;
+      font-size: .72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .featured-content h2 {
+      font-family: var(--heading-font);
+      font-size: 1.7rem; font-weight: 900;
+      line-height: 1.2; margin-bottom: 14px;
+      letter-spacing: -1px;
+    }
+    .featured-content p { color: var(--muted); margin-bottom: 24px; }
+    .author-row {
+      display: flex; align-items: center; gap: 10px; margin-top: 24px;
+    }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 700; color: var(--bg);
+    }
+    .author-info small { display: block; color: var(--muted); font-size: .75rem; }
+
+    /* ============ SIDEBAR ============ */
+    .sidebar { display: flex; flex-direction: column; gap: 28px; }
+
+    .widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .widget h3 {
+      font-family: var(--heading-font);
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Categories */
+    .cat-list { list-style: none; }
+    .cat-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid var(--border);
+      font-size: .88rem;
+    }
+    .cat-list li:last-child { border-bottom: none; }
+    .cat-count {
+      background: var(--surface2);
+      color: var(--muted);
+      padding: 2px 8px; border-radius: 12px;
+      font-size: .75rem;
+    }
+
+    /* Popular posts */
+    .pop-post { display: flex; gap: 12px; margin-bottom: 14px; }
+    .pop-num {
+      font-family: var(--heading-font);
+      font-size: 1.8rem; font-weight: 900;
+      color: var(--border);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .pop-post h4 { font-size: .88rem; font-weight: 600; line-height: 1.4; margin-bottom: 4px; }
+    .pop-post small { color: var(--muted); font-size: .75rem; }
+
+    /* Tags cloud */
+    .tags-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-cloud-item {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px; border-radius: 20px;
+      font-size: .78rem; cursor: pointer;
+      transition: all .2s;
+    }
+    .tag-cloud-item:hover {
+      background: rgba(244,162,97,.1);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Newsletter */
+    .newsletter-form { display: flex; flex-direction: column; gap: 10px; }
+    .newsletter-form input {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .newsletter-form input:focus { border-color: var(--accent); }
+    .newsletter-form button {
+      background: var(--accent); color: var(--bg);
+      border: none; border-radius: 8px;
+      padding: 10px; font-weight: 700;
+      cursor: pointer; transition: background .2s;
+      font-family: var(--body-font);
+    }
+    .newsletter-form button:hover { background: var(--accent2); }
+
+    /* ============ OFF-PAGE SEO SECTION ============ */
+    .offpage-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      margin-bottom: 48px;
+    }
+    .offpage-section h2 {
+      font-family: var(--heading-font);
+      font-size: 1.6rem; font-weight: 700;
+      margin-bottom: 8px; letter-spacing: -1px;
+    }
+    .offpage-section > p { color: var(--muted); margin-bottom: 28px; }
+
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .link-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      transition: all .2s;
+    }
+    .link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .link-card-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .link-card h4 { font-size: .95rem; font-weight: 600; margin-bottom: 6px; }
+    .link-card p { font-size: .8rem; color: var(--muted); margin-bottom: 10px; }
+    .link-card a {
+      font-size: .8rem; font-weight: 600;
+      color: var(--accent); display: flex; align-items: center; gap: 4px;
+    }
+
+    /* ============ GOOGLE ADS SECTION ============ */
+    .ads-section { margin: 48px 0; }
+    .ads-section h2 {
+      font-family: var(--heading-font);
+      font-size: 1.6rem; font-weight: 700;
+      margin-bottom: 8px; letter-spacing: -1px;
+    }
+    .ads-section > p { color: var(--muted); margin-bottom: 24px; }
+
+    .ads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .google-ad-unit {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .google-ad-unit .ad-label { margin-bottom: 12px; }
+
+    /* ============ ANALYTICS DASHBOARD ============ */
+    .analytics-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px;
+      margin-bottom: 48px;
+    }
+    .analytics-section h2 {
+      font-family: var(--heading-font);
+      font-size: 1.6rem; font-weight: 700; margin-bottom: 24px; letter-spacing: -1px;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .stat-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px;
+      text-align: center;
+    }
+    .stat-value {
+      font-family: var(--heading-font);
+      font-size: 2rem; font-weight: 900;
+      color: var(--accent); letter-spacing: -1px;
+    }
+    .stat-label { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+    .stat-change { font-size: .78rem; color: var(--green); margin-top: 4px; }
+
+    /* Chart bars */
+    .chart-bar-group { display: flex; align-items: flex-end; gap: 6px; height: 100px; margin-top: 16px; }
+    .chart-bar {
+      flex: 1; background: linear-gradient(to top, var(--accent), var(--accent2));
+      border-radius: 4px 4px 0 0;
+      transition: opacity .2s; cursor: pointer;
+      position: relative;
+    }
+    .chart-bar:hover { opacity: .8; }
+    .chart-bar::after {
+      content: attr(data-label);
+      position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+      font-size: .65rem; color: var(--muted); white-space: nowrap;
+    }
+    .chart-wrap { margin-bottom: 30px; }
+    .chart-title { font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+
+    /* ============ ON-PAGE SEO GUIDE ============ */
+    .seo-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px;
+      margin-bottom: 48px;
+    }
+    .seo-section h2 {
+      font-family: var(--heading-font);
+      font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -1px;
+    }
+    .seo-section > p { color: var(--muted); margin-bottom: 28px; }
+    .checklist { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media(max-width:600px){ .checklist { grid-template-columns: 1fr; } }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 14px; font-size: .87rem;
+    }
+    .check-icon { color: var(--green); font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* ============ SINGLE POST VIEW ============ */
+    #post-view {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: var(--bg); overflow-y: auto;
+    }
+    .post-view-inner { max-width: 780px; margin: 0 auto; padding: 40px 24px; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--muted); font-size: .88rem;
+      cursor: pointer; margin-bottom: 32px;
+      transition: color .2s;
+    }
+    .back-btn:hover { color: var(--accent); }
+    .post-view-inner h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900; line-height: 1.15;
+      margin-bottom: 20px; letter-spacing: -2px;
+    }
+    .post-view-inner .post-meta { margin-bottom: 28px; }
+    .post-content h2 {
+      font-family: var(--heading-font);
+      font-size: 1.4rem; font-weight: 700;
+      margin: 32px 0 14px; letter-spacing: -1px;
+    }
+    .post-content p { color: var(--muted); margin-bottom: 18px; line-height: 1.8; }
+    .post-content blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 12px 20px; margin: 24px 0;
+      background: var(--surface); border-radius: 0 8px 8px 0;
+      color: var(--text); font-style: italic;
+    }
+
+    /* Internal links styling */
+    .internal-link { color: var(--blue); font-weight: 500; }
+    .external-link { color: var(--green); font-weight: 500; }
+    .external-link::after { content: ' ↗'; font-size: .8em; }
+
+    /* Share buttons */
+    .share-row { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
+    .share-btn {
+      padding: 8px 16px; border-radius: 6px; font-size: .82rem;
+      font-weight: 600; cursor: pointer; border: none;
+      font-family: var(--body-font); transition: opacity .2s;
+    }
+    .share-btn:hover { opacity: .8; }
+    .share-twitter { background: #1da1f2; color: #fff; }
+    .share-facebook { background: #1877f2; color: #fff; }
+    .share-linkedin { background: #0a66c2; color: #fff; }
+    .share-copy { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 40px;
+    }
+    @media(max-width:768px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:480px){ .footer-grid { grid-template-columns: 1fr; } }
+    .footer-logo { font-family: var(--heading-font); font-size: 1.4rem; font-weight: 900; color: var(--accent); margin-bottom: 12px; }
+    .footer-logo span { color: var(--text); font-style: italic; }
+    .footer-desc { color: var(--muted); font-size: .88rem; line-height: 1.7; }
+    footer h4 { font-size: .85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: var(--muted); font-size: .88rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 24px; border-top: 1px solid var(--border);
+      font-size: .8rem; color: var(--muted); flex-wrap: wrap; gap: 12px;
+    }
+    .footer-seo-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-seo-links a { color: var(--muted); font-size: .78rem; }
+
+    /* ============ TOAST ============ */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--green); color: #fff;
+      padding: 12px 24px; border-radius: 8px;
+      font-weight: 600; font-size: .88rem;
+      z-index: 999; transition: transform .3s;
+      box-shadow: 0 8px 30px rgba(0,0,0,.3);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ============ PAGINATION ============ */
+    .pagination { display: flex; gap: 8px; justify-content: center; margin-top: 40px; }
+    .page-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer;
+      font-size: .88rem; transition: all .2s;
+    }
+    .page-btn:hover, .page-btn.active {
+      background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700;
+    }
+
+    /* ============ SEARCH ============ */
+    .search-bar {
+      display: flex; gap: 0; margin-bottom: 32px;
+    }
+    .search-bar input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: .9rem; outline: none;
+    }
+    .search-bar input:focus { border-color: var(--accent); }
+    .search-bar button {
+      background: var(--accent); color: var(--bg);
+      border: none; border-radius: 0 8px 8px 0;
+      padding: 12px 20px; cursor: pointer;
+      font-weight: 700; font-family: var(--body-font);
+    }
+
+    /* ============ SCROLL TO TOP ============ */
+    #scroll-top {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 44px; height: 44px;
+      background: var(--accent); color: var(--bg);
+      border: none; border-radius: 50%;
+      font-size: 1.2rem; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+      z-index: 90; transition: background .2s;
+    }
+    #scroll-top.visible { display: flex; }
+    #scroll-top:hover { background: var(--accent2); }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate { animation: fadeInUp .5s ease both; }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .2s; }
+    .delay-3 { animation-delay: .3s; }
+  </style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="header-inner">
+    <div class="logo">Tech<span>Pulse</span></div>
+    <nav id="main-nav">
+      <a href="#home" class="active" onclick="trackEvent('nav_click','navigation','home')">Home</a>
+      <a href="#blog" onclick="trackEvent('nav_click','navigation','blog')">Blog</a>
+      <a href="#seo" onclick="trackEvent('nav_click','navigation','seo')">SEO</a>
+      <a href="#analytics" onclick="trackEvent('nav_click','navigation','analytics')">Analytics</a>
+      <a href="#ads" onclick="trackEvent('nav_click','navigation','ads')">Ads</a>
+      <a href="#contact" class="nav-cta" onclick="trackEvent('nav_click','navigation','subscribe')">Subscribe</a>
+    </nav>
+    <div class="hamburger" onclick="document.getElementById('main-nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-inner animate">
+      <div class="hero-tag">🚀 SEO-Optimized Platform</div>
+      <h1>Master <em>SEO, Ads &</em><br>Analytics in 2025</h1>
+      <p>Your authoritative resource for on-page SEO, off-page link building, Google Analytics 4, Google Ads campaigns, and monetization with AdSense.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="scrollToSection('blog');trackEvent('hero_cta','engagement','read_blog')">Read the Blog</button>
+        <button class="btn btn-outline" onclick="scrollToSection('seo');trackEvent('hero_cta','engagement','seo_guide')">SEO Checklist →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADSENSE TOP BANNER ============ -->
+<div class="container" style="margin-top:24px;">
+  <div class="ad-banner">
+    <div class="ad-label">Advertisement</div>
+    <!-- REAL ADSENSE CODE — Replace data-ad-client and data-ad-slot -->
+    <!--
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="XXXXXXXXXX"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <div class="ad-placeholder">📣 Google AdSense Leaderboard (728×90) — Replace with your AdSense code above</div>
+  </div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main>
+  <div class="container" id="blog">
+    <div class="grid-2">
+      <!-- LEFT: POSTS -->
+      <div>
+
+        <!-- Search -->
+        <div class="search-bar animate">
+          <input type="text" id="search-input" placeholder="Search articles...">
+          <button onclick="searchPosts()">Search</button>
+        </div>
+
+        <h2 class="section-title animate">📌 <span>Featured</span> Post</h2>
+
+        <!-- Featured Post -->
+        <article class="featured-post animate delay-1" onclick="openPost(0)" itemscope itemtype="https://schema.org/BlogPosting">
+          <div class="featured-thumb">🎯</div>
+          <div class="featured-content">
+            <div class="featured-tag">⭐ Featured</div>
+            <h2 itemprop="headline">The Ultimate 2025 SEO Guide: From Zero to Google Page One</h2>
+            <p itemprop="description">A comprehensive breakdown of on-page optimization, technical SEO, E-E-A-T signals, and authority building strategies that actually move the needle in 2025.</p>
+            <div class="post-meta">
+              <span>📅 April 15, 2025</span>
+              <span class="dot">•</span>
+              <span>⏱ 12 min read</span>
+              <span class="dot">•</span>
+              <span>👁 24.5K views</span>
+            </div>
+            <a class="read-more" onclick="openPost(0);event.stopPropagation()">Read Full Post →</a>
+            <div class="author-row">
+              <div class="avatar">TP</div>
+              <div class="author-info">
+                <strong>Arjun Mehta</strong>
+                <small>SEO Strategist • TechPulse</small>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post Grid -->
+        <h2 class="section-title">Latest <span>Articles</span></h2>
+        <div class="posts-grid" id="posts-grid">
+          <!-- Posts injected by JS -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn">3</div>
+          <div class="page-btn">→</div>
+        </div>
+
+        <!-- Mid-page AdSense -->
+        <div class="ad-banner" style="margin: 40px 0;">
+          <div class="ad-label">Sponsored</div>
+          <!-- REAL ADSENSE CODE
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="YYYYYYYYYY"
+               data-ad-format="auto"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+          <div class="ad-placeholder">📣 Google AdSense In-Content (336×280) — Replace with your code</div>
+        </div>
+
+        <!-- ============ ON-PAGE SEO SECTION ============ -->
+        <section class="seo-section" id="seo" aria-label="On-Page SEO Checklist">
+          <h2>✅ On-Page <span style="color:var(--accent)">SEO</span> Checklist</h2>
+          <p>Essential on-page SEO elements implemented in this page for maximum search visibility.</p>
+          <ul class="checklist">
+            <li><span class="check-icon">✅</span> <span><strong>Title Tag</strong> — Keyword-rich, under 60 chars, unique per page</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>Meta Description</strong> — 155 chars, includes CTA and keywords</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>Canonical URL</strong> — Prevents duplicate content issues</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>Schema Markup</strong> — BlogPosting JSON-LD structured data</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>Open Graph & Twitter Cards</strong> — Rich social previews</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>H1→H2→H3 Hierarchy</strong> — Logical heading structure</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>Internal Linking</strong> — Related content connections</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>Image Alt Text</strong> — Descriptive alt attributes</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>Robots Meta</strong> — index, follow directives</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>Mobile-Friendly</strong> — Responsive design, viewport meta</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>Page Speed</strong> — Preconnect, font optimization</span></li>
+            <li><span class="check-icon">✅</span> <span><strong>Semantic HTML</strong> — &lt;article&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;footer&gt;</span></li>
+          </ul>
+        </section>
+
+        <!-- ============ OFF-PAGE SEO SECTION ============ -->
+        <section class="offpage-section" id="offpage" aria-label="Off-Page SEO & Link Building">
+          <h2>🔗 Off-Page <span style="color:var(--accent)">SEO</span> & Link Building</h2>
+          <p>Authority building through strategic external linking, citations, and backlink acquisition.</p>
+
+          <div class="link-grid">
+            <div class="link-card">
+              <div class="link-card-icon">🏛️</div>
+              <h4>Authority References</h4>
+              <p>External links to high-DA domains boost credibility and topical relevance.</p>
+              <a href="https://developers.google.com/search" target="_blank" rel="noopener" class="external-link" onclick="trackEvent('offpage_link','external','google_search_central')">Google Search Central ↗</a>
+            </div>
+            <div class="link-card">
+              <div class="link-card-icon">📚</div>
+              <h4>Resource Citations</h4>
+              <p>Link out to Moz, Ahrefs, Search Engine Journal for topical authority signals.</p>
+              <a href="https://moz.com/learn/seo" target="_blank" rel="noopener" class="external-link" onclick="trackEvent('offpage_link','external','moz')">Moz SEO Learning ↗</a>
+            </div>
+            <div class="link-card">
+              <div class="link-card-icon">🤝</div>
+              <h4>Guest Posting</h4>
+              <p>Publish on authoritative blogs in your niche to earn contextual backlinks.</p>
+              <a href="https://searchengineland.com" target="_blank" rel="noopener" class="external-link" onclick="trackEvent('offpage_link','external','sel')">Search Engine Land ↗</a>
+            </div>
+            <div class="link-card">
+              <div class="link-card-icon">🗂️</div>
+              <h4>Directory Listings</h4>
+              <p>NAP-consistent citations across Google Business, Bing Places, and niche directories.</p>
+              <a href="https://business.google.com" target="_blank" rel="noopener" class="external-link" onclick="trackEvent('offpage_link','external','gbp')">Google Business ↗</a>
+            </div>
+            <div class="link-card">
+              <div class="link-card-icon">📣</div>
+              <h4>Social Signals</h4>
+              <p>Share content on LinkedIn, Twitter/X, and Reddit for amplification & branded searches.</p>
+              <a href="https://twitter.com/TechPulseBlog" target="_blank" rel="noopener" class="external-link" onclick="trackEvent('offpage_link','external','twitter')">Twitter/X ↗</a>
+            </div>
+            <div class="link-card">
+              <div class="link-card-icon">🔍</div>
+              <h4>Competitor Analysis</h4>
+              <p>Use Ahrefs or SEMrush to find link gap opportunities your competitors capitalize on.</p>
+              <a href="https://ahrefs.com" target="_blank" rel="noopener" class="external-link" onclick="trackEvent('offpage_link','external','ahrefs')">Ahrefs ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ANALYTICS SECTION ============ -->
+        <section class="analytics-section" id="analytics" aria-label="Google Analytics Dashboard">
+          <h2>📊 Google Analytics <span style="color:var(--accent)">4 Dashboard</span></h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-sessions">0</div>
+              <div class="stat-label">Sessions</div>
+              <div class="stat-change">+18.4% ↑</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-users">0</div>
+              <div class="stat-label">Users</div>
+              <div class="stat-change">+12.7% ↑</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-bounce">0%</div>
+              <div class="stat-label">Bounce Rate</div>
+              <div class="stat-change" style="color:var(--accent)">-4.2% ↓</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-conv">0%</div>
+              <div class="stat-label">Conversion</div>
+              <div class="stat-change">+2.1% ↑</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-pages">0</div>
+              <div class="stat-label">Pages/Session</div>
+              <div class="stat-change">+0.8 ↑</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-duration">0s</div>
+              <div class="stat-label">Avg. Duration</div>
+              <div class="stat-change">+22s ↑</div>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div class="chart-title">Weekly Traffic Overview</div>
+            <div class="chart-bar-group" id="traffic-chart"></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--muted);margin-top:28px;">
+            ⚙️ <strong style="color:var(--text)">Setup:</strong> Replace <code style="background:var(--surface2);padding:2px 6px;border-radius:4px;color:var(--accent)">G-XXXXXXXXXX</code> in the &lt;head&gt; with your GA4 Measurement ID. All events (clicks, scrolls, form submissions) are tracked automatically.
+          </p>
+        </section>
+
+        <!-- ============ GOOGLE ADS SECTION ============ -->
+        <section class="ads-section" id="ads" aria-label="Google Ads & AdSense">
+          <h2>💰 Google Ads & <span style="color:var(--accent)">AdSense</span></h2>
+          <p>Multiple ad unit placements optimized for viewability and revenue. Replace codes below with your own.</p>
+
+          <div class="ads-grid">
+            <!-- Display Ad -->
+            <div class="google-ad-unit">
+              <div class="ad-label">AdSense Display</div>
+              <!-- REAL CODE:
+              <ins class="adsbygoogle"
+                   style="display:inline-block;width:300px;height:250px"
+                   data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                   data-ad-slot="AAAAAAAAAA"></ins>
+              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+              -->
+              <div class="ad-placeholder" style="min-height:250px;">🖼️ Display Ad<br><small>300×250 Medium Rectangle</small></div>
+            </div>
+
+            <!-- Google Ads Responsive -->
+            <div class="google-ad-unit">
+              <div class="ad-label">AdSense Responsive</div>
+              <!-- REAL CODE:
+              <ins class="adsbygoogle"
+                   style="display:block"
+                   data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                   data-ad-slot="BBBBBBBBBB"
+                   data-ad-format="auto"
+                   data-full-width-responsive="true"></ins>
+              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+              -->
+              <div class="ad-placeholder" style="min-height:250px;">📐 Responsive Ad<br><small>Auto-size, all screens</small></div>
+            </div>
+
+            <!-- Google Ads Conversion Tracking -->
+            <div class="google-ad-unit" style="grid-column:span 1;">
+              <div class="ad-label">Google Ads Conversion</div>
+              <div class="ad-placeholder" style="min-height:120px; flex-direction:column; gap:10px;">
+                <span>🎯 Conversion Tracking Active</span>
+                <small style="color:var(--muted);font-size:.75rem;">AW-XXXXXXXXXX — Replace in &lt;head&gt;</small>
+                <button class="btn btn-primary" style="font-size:.8rem;padding:8px 16px;margin-top:6px;" onclick="gtag('event','conversion',{'send_to':'AW-XXXXXXXXXX/XXXXXXXX'});showToast('Conversion tracked!')">Simulate Conversion</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:20px;">
+            <h4 style="margin-bottom:10px;font-size:.95rem;">📋 Quick Setup Guide</h4>
+            <ol style="color:var(--muted);font-size:.85rem;padding-left:20px;line-height:2;">
+              <li>Replace <strong style="color:var(--accent)">G-XXXXXXXXXX</strong> with your GA4 Measurement ID in &lt;head&gt;</li>
+              <li>Replace <strong style="color:var(--accent)">ca-pub-XXXXXXXXXXXXXXXX</strong> with your AdSense Publisher ID</li>
+              <li>Replace <strong style="color:var(--accent)">AW-XXXXXXXXXX</strong> with your Google Ads Conversion ID</li>
+              <li>Uncomment the <code style="background:var(--surface);padding:1px 5px;border-radius:3px;">&lt;ins&gt;</code> ad blocks and remove placeholder divs</li>
+              <li>Verify in GA4 → Real-time → Events dashboard</li>
+            </ol>
+          </div>
+        </section>
+
+      </div><!-- /left -->
+
+      <!-- ============ SIDEBAR ============ -->
+      <aside class="sidebar">
+
+        <!-- Sidebar AdSense -->
+        <div class="ad-banner">
+          <div class="ad-label">Sponsored</div>
+          <!-- REAL CODE:
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="CCCCCCCCCC"
+               data-ad-format="auto"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+          <div class="ad-placeholder" style="min-height:250px;flex-direction:column;gap:4px;">
+            🖼️ Sidebar Ad<br><small>300×250</small>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="widget" id="contact">
+          <h3>📧 Newsletter</h3>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Get weekly SEO tips & analytics insights delivered to your inbox.</p>
+          <div class="newsletter-form">
+            <input type="text" placeholder="Your name" id="nl-name">
+            <input type="email" placeholder="your@email.com" id="nl-email">
+            <button onclick="handleSubscribe()">Subscribe Free →</button>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="widget">
+          <h3>📂 Categories</h3>
+          <ul class="cat-list">
+            <li><a href="#blog" class="internal-link" onclick="trackEvent('sidebar_link','internal','category_seo')">On-Page SEO</a><span class="cat-count">18</span></li>
+            <li><a href="#offpage" class="internal-link" onclick="trackEvent('sidebar_link','internal','category_offpage')">Off-Page SEO</a><span class="cat-count">14</span></li>
+            <li><a href="#analytics" class="internal-link" onclick="trackEvent('sidebar_link','internal','category_analytics')">Google Analytics</a><span class="cat-count">11</span></li>
+            <li><a href="#ads" class="internal-link" onclick="trackEvent('sidebar_link','internal','category_ads')">Google Ads</a><span class="cat-count">9</span></li>
+            <li><a href="#blog" class="internal-link">Content Marketing</a><span class="cat-count">22</span></li>
+            <li><a href="#blog" class="internal-link">Technical SEO</a><span class="cat-count">7</span></li>
+          </ul>
+        </div>
+
+        <!-- Popular Posts -->
+        <div class="widget">
+          <h3>🔥 Popular Posts</h3>
+          <div class="pop-post" onclick="openPost(0)" style="cursor:pointer;">
+            <div class="pop-num">01</div>
+            <div>
+              <h4>Complete Google Analytics 4 Setup Guide</h4>
+              <small>📅 Mar 2025 • 👁 18.2K views</small>
+            </div>
+          </div>
+          <div class="pop-post" onclick="openPost(1)" style="cursor:pointer;">
+            <div class="pop-num">02</div>
+            <div>
+              <h4>Google Ads vs Organic SEO: ROI Comparison</h4>
+              <small>📅 Feb 2025 • 👁 14.8K views</small>
+            </div>
+          </div>
+          <div class="pop-post" onclick="openPost(2)" style="cursor:pointer;">
+            <div class="pop-num">03</div>
+            <div>
+              <h4>10 Link Building Strategies for 2025</h4>
+              <small>📅 Jan 2025 • 👁 12.1K views</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags Cloud -->
+        <div class="widget">
+          <h3>🏷️ Tags</h3>
+          <div class="tags-cloud">
+            <span class="tag-cloud-item" onclick="trackEvent('tag_click','engagement','seo')">SEO</span>
+            <span class="tag-cloud-item">Google Ads</span>
+            <span class="tag-cloud-item">Analytics</span>
+            <span class="tag-cloud-item">Backlinks</span>
+            <span class="tag-cloud-item">Keywords</span>
+            <span class="tag-cloud-item">Content</span>
+            <span class="tag-cloud-item">AdSense</span>
+            <span class="tag-cloud-item">Core Web Vitals</span>
+            <span class="tag-cloud-item">E-E-A-T</span>
+            <span class="tag-cloud-item">Schema</span>
+            <span class="tag-cloud-item">CTR</span>
+            <span class="tag-cloud-item">SERP</span>
+          </div>
+        </div>
+
+        <!-- Off-page External Resources Widget -->
+        <div class="widget">
+          <h3>🔗 Trusted Resources</h3>
+          <p style="font-size:.8rem;color:var(--muted);margin-bottom:14px;">High-authority external links (off-page SEO signal)</p>
+          <ul class="footer-links">
+            <li><a href="https://developers.google.com/search" target="_blank" rel="noopener" class="external-link" onclick="trackEvent('resource_link','external','google_devs')">Google Search Central</a></li>
+            <li><a href="https://analytics.google.com" target="_blank" rel="noopener" class="external-link" onclick="trackEvent('resource_link','external','ga4')">Google Analytics</a></li>
+            <li><a href="https://ads.google.com" target="_blank" rel="noopener" class="external-link">Google Ads</a></li>
+            <li><a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="external-link">Search Console</a></li>
+            <li><a href="https://schema.org" target="_blank" rel="noopener" class="external-link">Schema.org</a></li>
+            <li><a href="https://pagespeed.web.dev" target="_blank" rel="noopener" class="external-link">PageSpeed Insights</a></li>
+          </ul>
+        </div>
+
+        <!-- Sticky sidebar ad -->
+        <div class="ad-banner" style="position:sticky;top:80px;">
+          <div class="ad-label">Advertisement</div>
+          <div class="ad-placeholder" style="min-height:200px;flex-direction:column;gap:4px;">
+            📣 Sticky Sidebar Ad<br><small>300×600 Half Page</small>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Tech<span>Pulse</span></div>
+        <p class="footer-desc">Your authoritative resource for SEO, Google Analytics, Google Ads, and digital marketing. Trusted by 50,000+ marketers worldwide.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home" class="internal-link">Home</a></li>
+          <li><a href="#blog" class="internal-link">Blog</a></li>
+          <li><a href="#seo" class="internal-link">On-Page SEO</a></li>
+          <li><a href="#offpage" class="internal-link">Off-Page SEO</a></li>
+          <li><a href="#analytics" class="internal-link">Analytics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="https://developers.google.com/search" target="_blank" rel="noopener" class="external-link">Google Docs</a></li>
+          <li><a href="https://moz.com" target="_blank" rel="noopener" class="external-link">Moz</a></li>
+          <li><a href="https://ahrefs.com" target="_blank" rel="noopener" class="external-link">Ahrefs</a></li>
+          <li><a href="https://semrush.com" target="_blank" rel="noopener" class="external-link">SEMrush</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom with SEO Footer Links -->
+    <div class="footer-bottom">
+      <span>© 2025 TechPulse Blog. All rights reserved.</span>
+      <div class="footer-seo-links">
+        <!-- SEO footer links — anchor text rich internal linking -->
+        <a href="#seo" class="internal-link">On-Page SEO</a>
+        <a href="#offpage" class="internal-link">Off-Page SEO</a>
+        <a href="#analytics" class="internal-link">Google Analytics Guide</a>
+        <a href="#ads" class="internal-link">Google Ads Setup</a>
+        <a href="#contact" class="internal-link">Newsletter</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SINGLE POST OVERLAY ============ -->
+<div id="post-view">
+  <div class="post-view-inner" id="post-view-content"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Scroll to Top -->
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+/* ===== POST DATA ===== */
+const posts = [
+  {
+    emoji: '🎯', category: 'SEO', tag: 'On-Page',
+    date: 'Apr 15, 2025', read: '12 min', views: '24.5K',
+    title: 'The Ultimate 2025 SEO Guide: From Zero to Google Page One',
+    excerpt: 'Comprehensive breakdown of on-page optimization, technical SEO, and E-E-A-T signals that actually move the needle.',
+    content: `
+      <h2>Why SEO Still Matters in 2025</h2>
+      <p>With AI-generated results and SGE taking over SERPs, many marketers fear <a href="#blog" class="internal-link">organic SEO</a> is dying. They're wrong. Intent-based search remains the highest-converting traffic source, and brands that invest in <a href="#seo" class="internal-link">on-page SEO fundamentals</a> continue to dominate.</p>
+      <blockquote>"Google's job is to find the best answer. Your job is to BE the best answer." — John Mueller, Google</blockquote>
+      <h2>On-Page Optimization Fundamentals</h2>
+      <p>Start with a clear <strong>keyword strategy</strong>. Target one primary keyword per page with supporting LSI terms. Your title tag, H1, first 100 words, and URL slug should all contain your primary keyword naturally.</p>
+      <p>Internal linking is often underestimated. Every post should link to at least 2–3 other relevant articles on your site. This distributes PageRank, reduces bounce rate, and helps Google understand your site's topical authority. <a href="#offpage" class="internal-link">Off-page SEO</a> amplifies this even further.</p>
+      <h2>Technical SEO You Can't Ignore</h2>
+      <p>Core Web Vitals (LCP, INP, CLS) are official Google ranking factors. Use <a href="https://pagespeed.web.dev" target="_blank" rel="noopener" class="external-link">PageSpeed Insights</a> to identify bottlenecks. A good LCP score is under 2.5s.</p>
+      <p>Implement Schema.org structured data for Articles, FAQs, and Breadcrumbs. These can trigger rich results in SERPs — increasing click-through rates by up to 30%.</p>
+    `
+  },
+  {
+    emoji: '📊', category: 'Analytics', tag: 'GA4',
+    date: 'Apr 10, 2025', read: '8 min', views: '18.2K',
+    title: 'Google Analytics 4 Complete Setup: Events, Goals & Reports',
+    excerpt: 'Set up GA4 correctly from scratch — custom events, conversion goals, audience segments, and Looker Studio dashboards.',
+    content: `
+      <h2>Why GA4 is Different</h2>
+      <p>Universal Analytics (UA) was session-based. <a href="#analytics" class="internal-link">Google Analytics 4</a> is event-based. Every interaction — page view, scroll, click, form fill — is an event. This enables far more granular tracking and predictive audiences powered by Google's ML.</p>
+      <h2>Setting Up Key Events</h2>
+      <p>In GA4, you mark events as "key events" (formerly conversions). Common ones include: <code>generate_lead</code>, <code>purchase</code>, <code>sign_up</code>, <code>page_view</code>. You can trigger custom events using the gtag function built into this page.</p>
+      <blockquote>Connect GA4 to Google Ads to enable smart bidding and remarketing audiences — your conversion data powers your <a href="#ads" class="internal-link">Google Ads campaigns</a>.</blockquote>
+      <h2>Looker Studio Dashboards</h2>
+      <p>Connect GA4 to <a href="https://lookerstudio.google.com" target="_blank" rel="noopener" class="external-link">Looker Studio</a> (free) for beautiful custom dashboards. Share reports with clients automatically. Create blended data sources combining GA4, Search Console, and Google Ads in one view.</p>
+    `
+  },
+  {
+    emoji: '💰', category: 'Google Ads', tag: 'PPC',
+    date: 'Apr 5, 2025', read: '10 min', views: '14.8K',
+    title: 'Google Ads vs Organic SEO: Where to Invest Your Budget in 2025',
+    excerpt: 'An honest ROI comparison of paid search vs organic. When to run ads, when to invest in SEO, and when to do both.',
+    content: `
+      <h2>The False Debate</h2>
+      <p>Marketers often treat <a href="#ads" class="internal-link">Google Ads</a> and <a href="#seo" class="internal-link">organic SEO</a> as competing strategies. They're not — they're complementary. Ads give you immediate visibility and data. SEO builds compounding long-term traffic that costs nothing per click.</p>
+      <h2>When Google Ads Wins</h2>
+      <p>Use Google Ads when you need immediate traffic for a new product launch, when you're in a hyper-competitive niche where ranking organically takes 12+ months, or when testing keyword demand before investing in content creation.</p>
+      <blockquote>Google Ads data (CTR, conversion rate per keyword) is some of the most valuable SEO research you can do.</blockquote>
+      <h2>When Organic SEO Wins</h2>
+      <p>For informational and top-of-funnel content, organic traffic converts better and costs nothing after the initial content investment. A single well-optimized pillar page can drive traffic for years. Reference <a href="https://moz.com/learn/seo/on-page-factors" target="_blank" rel="noopener" class="external-link">Moz's research on on-page factors</a> to prioritize your efforts.</p>
+    `
+  },
+  {
+    emoji: '🔗', category: 'Off-Page', tag: 'Link Building',
+    date: 'Mar 28, 2025', read: '9 min', views: '12.1K',
+    title: '10 Link Building Strategies That Actually Work in 2025',
+    excerpt: 'From digital PR to broken link building and resource page outreach — proven tactics with real-world examples.',
+    content: `
+      <h2>Why Backlinks Still Dominate Rankings</h2>
+      <p>Despite hundreds of algorithm updates, backlinks remain one of Google's top 3 ranking factors. But not all links are equal — a single link from <a href="https://developers.google.com/search" target="_blank" rel="noopener" class="external-link">Google's developer documentation</a> is worth more than 1,000 spammy directory links.</p>
+      <h2>The 3 Best Link Building Strategies Right Now</h2>
+      <p><strong>1. Digital PR:</strong> Create data-driven studies or original research that journalists naturally want to cite. This earns links from news sites with DA 70+.</p>
+      <p><strong>2. Broken Link Building:</strong> Find broken external links on high-DA pages in your niche. Create the missing content, then pitch site owners to update the link. Tools like <a href="https://ahrefs.com" target="_blank" rel="noopener" class="external-link">Ahrefs</a> make this scalable.</p>
+      <p><strong>3. Skyscraper Technique:</strong> Find the top-ranking content for a keyword. Make something 10x better. Reach out to everyone linking to the original. A <a href="#offpage" class="internal-link">solid off-page SEO strategy</a> compounds over time.</p>
+    `
+  },
+  {
+    emoji: '💵', category: 'AdSense', tag: 'Monetization',
+    date: 'Mar 20, 2025', read: '7 min', views: '9.4K',
+    title: 'Maximize AdSense Revenue: Ad Placement & Format Guide',
+    excerpt: 'Strategic ad unit placement, format selection, and A/B testing approaches to double your AdSense RPM.',
+    content: `
+      <h2>AdSense Revenue Optimization</h2>
+      <p>Google AdSense RPM (Revenue Per Mille) varies wildly based on niche, geography, and placement. The average RPM in the digital marketing niche ranges from $8–$25. <a href="#ads" class="internal-link">Google Ads</a> advertisers competing for your audience determine your rates.</p>
+      <h2>Best Performing Ad Formats</h2>
+      <p>Based on Google's own data, the <strong>300×250 medium rectangle</strong>, <strong>728×90 leaderboard</strong>, and <strong>320×50 mobile banner</strong> consistently outperform. Responsive ad units automatically serve the right size, increasing fill rate by ~20%.</p>
+      <blockquote>Place ads above the fold, within content after the second paragraph, and in the sidebar at 300×600 for maximum viewability.</blockquote>
+      <h2>Auto Ads vs Manual Placement</h2>
+      <p>Google's Auto Ads use ML to find optimal placements but can clutter your layout. For design control, use manual placements like those built into this page template. Monitor performance in <a href="https://analytics.google.com" target="_blank" rel="noopener" class="external-link">GA4</a> alongside AdSense for full attribution.</p>
+    `
+  },
+  {
+    emoji: '⚡', category: 'Technical', tag: 'Core Web Vitals',
+    date: 'Mar 12, 2025', read: '6 min', views: '7.8K',
+    title: 'Core Web Vitals 2025: Fix LCP, INP & CLS for Better Rankings',
+    excerpt: 'A technical deep-dive into Google\'s page experience signals and exactly how to fix them without a developer.',
+    content: `
+      <h2>What Are Core Web Vitals?</h2>
+      <p>Core Web Vitals are three user experience metrics Google uses as ranking signals: <strong>LCP</strong> (Largest Contentful Paint — loading speed), <strong>INP</strong> (Interaction to Next Paint — responsiveness), and <strong>CLS</strong> (Cumulative Layout Shift — visual stability).</p>
+      <h2>How to Fix LCP</h2>
+      <p>The #1 LCP fix is image optimization. Use WebP format, add <code>loading="lazy"</code> to below-fold images, and preload your hero image with <code>&lt;link rel="preload"&gt;</code>. Check your scores with <a href="https://pagespeed.web.dev" target="_blank" rel="noopener" class="external-link">PageSpeed Insights</a>.</p>
+      <p>Fast hosting matters enormously. A good CDN alone can cut LCP by 30–40%. This <a href="#seo" class="internal-link">ties directly to on-page SEO scores</a> in Google Search Console.</p>
+      <h2>Fixing CLS</h2>
+      <p>Always specify width and height attributes on images and videos. Reserve space for <a href="#ads" class="internal-link">ad units</a> with CSS min-height before they load. Never inject content above existing content after page load.</p>
+    `
+  }
+];
+
+/* ===== RENDER POSTS ===== */
+function renderPosts(data) {
+  const grid = document.getElementById('posts-grid');
+  grid.innerHTML = data.map((p, i) => `
+    <article class="post-card animate delay-${(i%3)+1}" onclick="openPost(${posts.indexOf(p)})" itemscope itemtype="https://schema.org/BlogPosting">
+      <div class="post-thumb">
+        <span class="post-category">${p.category}</span>
+        <span style="position:relative;z-index:1">${p.emoji}</span>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span>📅 ${p.date}</span>
+          <span class="dot">•</span>
+          <span>⏱ ${p.read}</span>
+        </div>
+        <h2 itemprop="headline">${p.title}</h2>
+        <p itemprop="description">${p.excerpt}</p>
+      </div>
+      <div class="post-footer">
+        <a class="read-more">Read more →</a>
+        <span class="tag-pill">${p.tag}</span>
+      </div>
+    </article>
+  `).join('');
+}
+renderPosts(posts);
+
+/* ===== OPEN POST ===== */
+function openPost(index) {
+  const p = posts[index];
+  trackEvent('post_open', 'engagement', p.title);
+  const view = document.getElementById('post-view');
+  document.getElementById('post-view-content').innerHTML = `
+    <div class="back-btn" onclick="closePost()">← Back to Blog</div>
+    <div class="hero-tag">${p.category}</div>
+    <h1>${p.title}</h1>
+    <div class="post-meta">
+      <span>📅 ${p.date}</span>
+      <span class="dot">•</span>
+      <span>⏱ ${p.read}</span>
+      <span class="dot">•</span>
+      <span>👁 ${p.views} views</span>
+    </div>
+    <div class="ad-banner" style="margin-bottom:28px;">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-placeholder">📣 In-Post Ad (728×90)</div>
+    </div>
+    <div class="post-content">${p.content}</div>
+    <div class="share-row">
+      <button class="share-btn share-twitter" onclick="sharePost('twitter','${p.title}')">🐦 Tweet</button>
+      <button class="share-btn share-facebook" onclick="sharePost('facebook','${p.title}')">📘 Share</button>
+      <button class="share-btn share-linkedin" onclick="sharePost('linkedin','${p.title}')">💼 LinkedIn</button>
+      <button class="share-btn share-copy" onclick="copyLink()">🔗 Copy Link</button>
+    </div>
+    <div class="ad-banner" style="margin-top:32px;">
+      <div class="ad-label">Sponsored</div>
+      <div class="ad-placeholder">📣 Post Footer Ad (300×250)</div>
+    </div>
+  `;
+  view.style.display = 'block';
+  view.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closePost() {
+  document.getElementById('post-view').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+/* ===== SEARCH ===== */
+function searchPosts() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  if (!q) { renderPosts(posts); return; }
+  trackEvent('search', 'engagement', q);
+  const filtered = posts.filter(p =>
+    p.title.toLowerCase().includes(q) ||
+    p.excerpt.toLowerCase().includes(q) ||
+    p.category.toLowerCase().includes(q) ||
+    p.tag.toLowerCase().includes(q)
+  );
+  renderPosts(filtered.length ? filtered : posts);
+  if (!filtered.length) showToast('No results found — showing all posts');
+}
+document.getElementById('search-input').addEventListener('keyup', e => { if(e.key==='Enter') searchPosts(); });
+
+/* ===== SHARE ===== */
+function sharePost(platform, title) {
+  const url = encodeURIComponent(window.location.href);
+  const text = encodeURIComponent(title);
+  const urls = {
+    twitter: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`
+  };
+  trackEvent('share', 'social', platform);
+  window.open(urls[platform], '_blank', 'width=600,height=400');
+}
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => showToast('Link copied!'));
+  trackEvent('copy_link', 'engagement', 'post_link');
+}
+
+/* ===== NEWSLETTER ===== */
+function handleSubscribe() {
+  const name = document.getElementById('nl-name').value;
+  const email = document.getElementById('nl-email').value;
+  if (!email || !email.includes('@')) { showToast('Please enter a valid email'); return; }
+  trackEvent('newsletter_signup', 'conversion', email);
+  // Google Ads conversion tracking
+  gtag('event', 'conversion', {'send_to': 'AW-XXXXXXXXXX/XXXXXXXX'});
+  showToast(`🎉 Welcome${name ? ', '+name : ''}! Check your inbox.`);
+  document.getElementById('nl-name').value = '';
+  document.getElementById('nl-email').value = '';
+}
+
+/* ===== SCROLL TO SECTION ===== */
+function scrollToSection(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ===== TOAST ===== */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ===== SCROLL TO TOP ===== */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scroll-top');
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ===== ANALYTICS COUNTER ANIMATION ===== */
+function animateCounter(el, target, suffix='', duration=1200) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.floor(start).toLocaleString() + suffix;
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+
+// Observe analytics section to trigger animation
+const analyticsSection = document.querySelector('.analytics-section');
+const analyticsObserver = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    animateCounter(document.getElementById('stat-sessions'), 48291);
+    animateCounter(document.getElementById('stat-users'), 31874);
+    animateCounter(document.getElementById('stat-bounce'), 38, '%');
+    animateCounter(document.getElementById('stat-conv'), 4, '%');
+    animateCounter(document.getElementById('stat-pages'), 3);
+    animateCounter(document.getElementById('stat-duration'), 214, 's');
+    analyticsObserver.disconnect();
+  }
+}, { threshold: 0.3 });
+if (analyticsSection) analyticsObserver.observe(analyticsSection);
+
+/* ===== TRAFFIC CHART ===== */
+const trafficData = [
+  {day:'Mon', val:65}, {day:'Tue', val:82}, {day:'Wed', val:74},
+  {day:'Thu', val:91}, {day:'Fri', val:88}, {day:'Sat', val:55}, {day:'Sun', val:48}
+];
+const maxVal = Math.max(...trafficData.map(d=>d.val));
+const chartEl = document.getElementById('traffic-chart');
+if (chartEl) {
+  chartEl.innerHTML = trafficData.map(d => `
+    <div class="chart-bar" style="height:${(d.val/maxVal)*100}%" data-label="${d.day}" title="${d.val}% traffic"></div>
+  `).join('');
+}
+
+/* ===== GA4: SCROLL DEPTH TRACKING ===== */
+let scrollMilestones = [25, 50, 75, 100];
+window.addEventListener('scroll', () => {
+  const pct = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+  scrollMilestones = scrollMilestones.filter(m => {
+    if (pct >= m) { trackEvent('scroll_depth', 'engagement', m+'%'); return false; }
+    return true;
+  });
+});
+
+/* ===== GA4: TIME ON PAGE ===== */
+const pageStart = Date.now();
+window.addEventListener('beforeunload', () => {
+  const secs = Math.round((Date.now() - pageStart) / 1000);
+  trackEvent('time_on_page', 'engagement', secs + 's');
+});
+
+/* ===== NAV ACTIVE STATE ===== */
+const sections = ['home','blog','seo','analytics','ads','contact'];
+window.addEventListener('scroll', () => {
+  const scrollPos = window.scrollY + 80;
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navLink = document.querySelector(`nav a[href="#${id}"]`);
+    if (!navLink) return;
+    if (el.offsetTop <= scrollPos && el.offsetTop + el.offsetHeight > scrollPos) {
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      navLink.classList.add('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
